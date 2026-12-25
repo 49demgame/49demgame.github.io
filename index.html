@@ -153,7 +153,7 @@ const $=i=>document.getElementById(i),v=$('nen'),doc=matchMedia('(max-aspect-rat
 const chon=()=>{if(it.matches){v.removeAttribute('src');return}const s=(doc.matches?'phim/nen-doc.mp4':'phim/nen-ngang.mp4')+'#t=1';if(v.getAttribute('src')!==s){v.src=s;v.play().catch(()=>{})}};
 chon();doc.addEventListener('change',chon);it.addEventListener('change',chon);
 /* đèn trong tranh tắt thì chữ sáng lên */
-const nhip=()=>{document.body.classList.toggle('toi',v.currentTime>10.98||v.currentTime<.16&&!v.paused);requestAnimationFrame(nhip)};requestAnimationFrame(nhip);
+let da=0;const nhip=()=>{const t=v.currentTime;if(t>1.2)da=1;document.body.classList.toggle('toi',!!da&&(t>10.98||t<.16));requestAnimationFrame(nhip)};requestAnimationFrame(nhip);
 new IntersectionObserver(e=>{if(it.matches||!v.src)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v);
 const c=$('cuon'),di=d=>c.scrollBy({left:d*c.querySelector('article').offsetWidth,behavior:it.matches?'auto':'smooth'});
 $('lui').onclick=()=>di(-1);$('toi').onclick=()=>di(1);c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();di(e.key==='ArrowRight'?1:-1)}});
