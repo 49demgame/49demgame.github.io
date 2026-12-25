@@ -1,0 +1,20 @@
+49 ĐÊM
+Nguồn tư liệu dùng trong game, trailer và trang web
+
+GIỌNG ĐỌC
+Giọng đọc và giọng hát là giọng máy, tạo bằng Supertonic 3 (giấy phép OpenRAIL-M). Đây không phải giọng của người thật.
+
+NHẠC
+Nhạc do 49 Đêm tự soạn, phát triển từ bài đồng dao "Rồng rắn lên mây".
+Mẫu tiếng nhạc cụ: VCSL (Versilian Community Sample Library) và VSCO 2 Community Edition, giấy phép CC0 1.0.
+
+HÌNH NGƯỜI TRONG TRANH
+Dáng người dựng từ mô hình cơ thể của MakeHuman.
+Dáng đi dựa trên dữ liệu chuyển động của Đại học Carnegie Mellon:
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+KIỂU CHỮ
+Grenze Gotisch, Literata, Be Vietnam Pro, Patrick Hand, Noto Serif TC. Giấy phép SIL Open Font License 1.1.
+
+PHẦN CÒN LẠI
+Cốt truyện, lời thoại, hình vẽ, nhạc và mã game: © 2026 49 Đêm. Vui lòng xin phép trước khi chép lại, sửa đổi hay bán lại.

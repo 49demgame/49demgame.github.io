@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://49demgame.github.io/sitemap.xml

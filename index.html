@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>49 Đêm, game kinh dị dân gian Việt Nam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="49 Đêm là game kinh dị dân gian Việt Nam, chơi miễn phí ngay trên trình duyệt. Tám chương, tám chuyện ma: quỷ nhập tràng, ma trơi, ma cây gạo, thần giữ của, ma trành, ma lai, ma da và Thần Trùng.">
+<link rel="canonical" href="https://49demgame.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="49 Đêm">
+<meta property="og:title" content="49 Đêm, game kinh dị dân gian Việt Nam">
+<meta property="og:description" content="Vẫn câu hát Rồng rắn lên mây, nhưng mỗi lần ngoảnh lại, hàng người phía sau lại dài thêm. Tám chương, chơi miễn phí trên trình duyệt.">
+<meta property="og:url" content="https://49demgame.github.io/"><meta property="og:image" content="https://49demgame.github.io/hinh/chia-se.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1a0f08">
+<link rel="icon" href="hinh/dau.svg" type="image/svg+xml"><link rel="icon" href="hinh/dau-48.png" sizes="48x48"><link rel="apple-touch-icon" href="hinh/dau-180.png">
+<link rel="preload" href="chu/gg-v.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:GG;font-weight:600;font-display:swap;src:url(chu/gg-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:GG;font-weight:600;font-display:swap;src:url(chu/gg-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+@font-face{font-family:LT;font-weight:400;font-display:swap;src:url(chu/lt-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:LT;font-weight:400;font-display:swap;src:url(chu/lt-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+@font-face{font-family:LT;font-weight:400;font-style:italic;font-display:swap;src:url(chu/li-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:LT;font-weight:400;font-style:italic;font-display:swap;src:url(chu/li-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+@font-face{font-family:BVN;font-weight:400;font-display:swap;src:url(chu/b4-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:BVN;font-weight:400;font-display:swap;src:url(chu/b4-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+@font-face{font-family:BVN;font-weight:500;font-display:swap;src:url(chu/b5-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:BVN;font-weight:500;font-display:swap;src:url(chu/b5-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+@font-face{font-family:BVN;font-weight:600;font-display:swap;src:url(chu/b6-v.woff2) format('woff2');unicode-range:U+20,U+41,U+103,U+110,U+111,U+169,U+1A1,U+1B0,U+1EA1,U+1EA3,U+1EA5,U+1EA7,U+1EAB,U+1EAD,U+1EAF,U+1EB1,U+1EB3,U+1EB7,U+1EBB,U+1EBD,U+1EBF,U+1EC1,U+1EC3,U+1EC5,U+1EC7,U+1EC9,U+1ECB,U+1ECD,U+1ECF,U+1ED1,U+1ED3,U+1ED5,U+1ED7,U+1ED9,U+1EDB,U+1EDD,U+1EDF,U+1EE3,U+1EE5,U+1EE7,U+1EE9,U+1EEB,U+1EED,U+1EEF,U+1EF1,U+1EF3,U+1EF7,U+1EF9}
+@font-face{font-family:BVN;font-weight:600;font-display:swap;src:url(chu/b6-l.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3C,U+3D,U+3E,U+3F,U+42,U+43,U+44,U+45,U+47,U+48,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+56,U+58,U+59,U+5F,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+A9,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FD,U+201C,U+201D}
+
+:root{color-scheme:dark;--den:#170d07;--go:#26160c;--lua:#bf9655;--muc:#1d1108;--kem:#f1e2c2;--nhat:#cdb68c;--son:#9e2618;--vang:#e6b867}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--den);color:var(--kem);font:17px/1.65 LT,"Noto Serif",Georgia,serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}#phim::-webkit-media-controls-start-playback-button{display:block!important}a{color:inherit}p{margin:0}
+h1,h2,h3{font-family:GG,"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,58px)}h3{font-size:30px}
+.bang{padding:clamp(56px,8vw,112px) max(5vw,18px)}.trong{max-width:1180px;margin:auto}
+.lua{background:var(--lua) url(hinh/lua.webp) center/620px;color:var(--muc)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:3px;font:600 18px/1 BVN,system-ui,sans-serif;text-decoration:none;color:#ffeec8;background:var(--son);box-shadow:inset 0 0 0 1.5px rgba(244,200,122,.8),inset 0 0 0 4px var(--son),inset 0 0 0 5px rgba(244,200,122,.36),0 6px 20px rgba(20,6,2,.4)}
+.nut:hover{background:#b5301f}.nut.phu{background:rgba(38,22,12,.88);box-shadow:inset 0 0 0 1.5px rgba(236,196,124,.5);color:#f6e6c4}.nut.phu:hover{background:#4a2b17}
+:focus-visible{outline:3px solid var(--vang);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://49demgame.github.io/#trang","name":"49 Đêm","alternateName":["49 Dem","Game 49 Đêm"],"url":"https://49demgame.github.io/","inLanguage":"vi"},{"@type":["VideoGame","WebApplication"],"@id":"https://49demgame.github.io/#game","name":"49 Đêm","url":"https://49demgame.github.io/","image":"https://49demgame.github.io/hinh/chia-se.jpg","description":"Game kinh dị dân gian Việt Nam chơi trên trình duyệt. Bốn người bạn có bốn mươi chín đêm để đi qua tám chuyện ma của ông bà, trước khi Thần Trùng tra ra tên của họ.","inLanguage":"vi","genre":["Kinh dị","Giải đố","Phiêu lưu"],"applicationCategory":"Game","operatingSystem":"Trình duyệt web","gamePlatform":"Trình duyệt web","playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"offers":{"@type":"Offer","price":"0","priceCurrency":"VND","availability":"https://schema.org/InStock"},"trailer":{"@type":"VideoObject","name":"49 Đêm, trailer game kinh dị dân gian Việt Nam","description":"Vẫn câu hát Rồng rắn lên mây, nhưng mỗi lần ngoảnh lại, hàng người phía sau lại dài thêm.","thumbnailUrl":"https://49demgame.github.io/hinh/trailer.jpg","uploadDate":"2026-12-25T21:00:00+07:00","duration":"PT1M14S","contentUrl":"https://49demgame.github.io/phim/trailer.mp4"}}]}</script>
+</head>
+<body>
+
+<style>
+.dau{position:relative;height:min(100svh,62vw);min-height:600px;overflow:hidden;background:#7a5526 url(hinh/nen-ngang.jpg) 70% center/cover}
+.dau video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.dau::after{content:"";position:absolute;inset:0;background:radial-gradient(62% 70% at 17% 50%,rgba(214,168,96,.50),rgba(214,168,96,0) 72%);transition:opacity .16s;pointer-events:none}
+.dau::before{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:1;background:linear-gradient(rgba(23,13,7,0),var(--den))}
+.ten{position:absolute;z-index:2;left:max(5vw,18px);top:50%;transform:translateY(-54%);width:min(470px,44vw);color:var(--muc);transition:color .16s}
+.ten h1{font-size:clamp(92px,12.4vw,176px);line-height:.8;position:relative;width:max-content}
+.ten .an{position:absolute;width:.25em;left:calc(100% + .1em);top:.1em}
+.ten h1+p{font:600 21px/1.35 BVN,system-ui,sans-serif;margin:26px 0 12px}.ten p{font-size:19px;line-height:1.55}
+.ten div{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}.ten small{display:block;text-wrap:balance;font:500 15px/1.5 BVN,system-ui,sans-serif}
+.toi .dau::after{opacity:0}.toi .ten{color:#e9d9b6}
+@media (max-aspect-ratio:1/1){.dau{height:min(100svh,186vw);background:#7a5526 url(hinh/nen-doc.jpg) center/cover}.dau video{object-position:center}
+.dau::after{background:radial-gradient(90% 34% at 50% 15%,rgba(222,178,106,.52),rgba(222,178,106,0) 78%)}
+.ten{inset:0;transform:none;width:auto;padding:max(26px,5svh) 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ten h1{font-size:min(27vw,15.5svh);margin-right:.24em}.ten h1+p{margin:16px 0 0;font-size:19px}.ten .loi{display:none}.ten div{margin:auto 0 10px;width:min(100%,460px);flex-direction:column}.ten small{color:#f0e0bd;text-shadow:0 1px 6px #1a0f08}}
+@media (min-aspect-ratio:1/1) and (max-height:560px){.dau{height:100svh;min-height:300px}.ten{width:min(420px,48vw);transform:translateY(-50%)}.ten h1{font-size:min(12vw,27svh)}.ten h1+p{margin:14px 0 0;font-size:17px}.ten .loi{display:none}.ten div{margin:16px 0 10px;flex-wrap:nowrap}.ten .nut{min-height:48px;padding:0 20px;font-size:16px;white-space:nowrap}.ten small{font-size:14px}}
+</style>
+<header class="dau">
+<video id="nen" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+<div class="ten"><h1>49 Đêm<svg class="an" viewBox="0 0 64 168" aria-hidden="true"><path fill="#a42a1c" d="M4 5l18-3 21 2 17-1 2 24-2 31 3 26-3 33 2 27-2 19-19 2-17-2-20 2-1-26 2-29-3-30 3-27-2-26z"/><g fill="none" stroke="#e0c48c" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19l1 33M13 20l38-1-1 33M27 22q0 14-8 19M37 22q-1 15 8 15M15 49h34"/><path d="M11 82l42-2M32 64l-1 42"/><path d="M28 115q1 26-17 40M12 131l27-3q-4 26 2 27 9 2 11-10"/></g></svg></h1><p>Game kinh dị dân gian Việt Nam</p>
+<p class="loi">Vẫn câu hát “Rồng rắn lên mây” đó, nhưng mỗi lần ngoảnh lại, hàng người phía sau lại dài thêm.</p>
+<div><a class="nut" href="choi/">Chơi ngay</a><a class="nut phu" href="#trailer">Xem trailer</a></div>
+<small>Miễn phí trọn tám chương, chơi trên điện thoại hay máy tính.</small></div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:6px;padding:0 max(5vw,10px);background:rgba(23,13,7,.95);box-shadow:0 1px 0 rgba(230,184,103,.2);font:500 15px/1 BVN,system-ui,sans-serif;overflow-x:auto;scrollbar-width:none}
+nav{padding-right:0!important}nav a:last-child{position:sticky;right:0;background:#170d07;box-shadow:-16px 0 14px -2px #170d07;padding-right:max(5vw,18px)}nav a{flex:none;padding:18px 11px;text-decoration:none;color:var(--nhat)}nav a:hover{color:var(--kem)}nav a:last-child{margin-left:auto;color:#ffdf9c;font-weight:600}
+</style>
+<nav aria-label="Các phần của trang"><a href="#trailer">Trailer</a><a href="#cot-truyen">Cốt truyện</a><a href="#tam-chuyen-ma">Tám chuyện ma</a><a href="#cach-choi">Cách chơi</a><a href="#hoi-dap">Hỏi đáp</a><a href="choi/">Chơi ngay</a></nav>
+
+<main>
+<style>
+#trailer .trong{display:grid;gap:26px}#trailer h2{max-width:13em}
+#trailer video,#trailer iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px rgba(230,184,103,.28),0 24px 70px rgba(0,0,0,.6)}
+#trailer p{color:var(--nhat);max-width:38em}
+</style>
+<section class="bang" id="trailer"><div class="trong">
+<h2>Đứa trẻ nào cũng từng chơi trò này</h2>
+<video id="phim" controls playsinline preload="none" poster="hinh/trailer.jpg" src="phim/trailer.mp4" aria-label="Trailer game 49 Đêm"></video>
+<p>Trailer dài hơn một phút, nên đeo tai nghe khi xem. Phim có cảnh giật mình và hình chớp nhanh.</p>
+</div></section>
+
+<style>
+#cot-truyen{overflow:hidden}#cot-truyen .trong{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#cot-truyen .tranh{margin:-20px -6% -20px -12%;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 99%);mask:radial-gradient(closest-side,#000 62%,transparent 99%)}
+#cot-truyen .tranh img{width:100%}
+#cot-truyen p{margin-top:18px}#cot-truyen h2{margin-bottom:26px}
+.dan{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}.dan li{padding:12px 16px;background:rgba(29,17,8,.90);color:var(--kem);font-style:italic}
+@media (max-width:820px){#cot-truyen .trong{grid-template-columns:minmax(0,1fr)}#cot-truyen .tranh{margin:-30px -14% -10px;order:-1}}
+</style>
+<section class="bang lua" id="cot-truyen"><div class="trong">
+<div class="tranh"><img src="hinh/than-trung.webp" width="1100" height="660" loading="lazy" alt="Tranh vẽ Thần Trùng mang lốt chim đen, giữ một hồn ma bên tờ sớ ghi tên người sống"></div>
+<div><h2>Năm người xuống ghe, bốn người lên bờ</h2>
+<p>Linh, Khang, Mai, Tú và An là bạn thân. Cả bọn xin nghỉ một mùa để lần theo cuốn Sổ Ma của thầy Tịnh, đi cho đủ tám chuyện ma trong đó. Nơi đầu tiên là rừng đước Cà Mau. Gần nửa đêm thì ghe lật.</p>
+<p>Từ đêm ấy, cứ gần sáng lại có tiếng hỏi qua vách. Thầy Tịnh gọi nó là Thần Trùng. Nó giữ hồn người vừa mất, tra khảo suốt bốn mươi chín đêm, bắt khai ra tên, nơi ở và giờ sinh của những người còn sống.</p>
+<p>Muốn nhốt được nó, bốn người phải tìm lại đủ tám câu của bài đồng dao, mỗi câu do một con ma từng bị nó tra khảo cất giữ. Con nào cứu được thì cứu. Con nào không cứu được thì trấn.</p>
+<ul class="dan"><li>Ma chỉ gọi được ba tiếng. Nghe đủ bốn tiếng thì hãy thưa.</li><li>Có ai hỏi họ tên thì đừng thưa.</li><li>Giữ cho đèn cháy tới gà gáy.</li></ul></div>
+</div></section>
+
+<style>
+#tam-chuyen-ma{padding-inline:0}#tam-chuyen-ma .trong{max-width:none;padding:0 max(5vw,18px,calc(50vw - 590px))}#tam-chuyen-ma .trong p{color:var(--nhat);margin-top:14px;max-width:36em}
+.cuon{display:flex;gap:0;margin:38px 0 0;padding:0 max(5vw,18px,calc(50vw - 590px));overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#6d4a28 transparent;padding-bottom:16px}
+.cuon::before,.cuon::after{content:"";flex:none;width:26px;margin-block:-14px;border-radius:9px;background:linear-gradient(90deg,#2a0f08,#7b2616 28%,#b9543a 44%,#7b2616 62%,#260d06)}
+.cuon article{flex:none;width:min(80vw,520px);scroll-snap-align:center;background:var(--lua) url(hinh/lua.webp) center/620px;color:var(--muc);display:flex;flex-direction:column;padding:16px 16px 26px;border-right:1px solid rgba(29,17,8,.35)}
+.cuon img{width:100%;aspect-ratio:5/3;object-fit:cover}.cuon h3{margin:20px 4px 0;font-size:34px}.cuon small{margin:5px 4px 0;font:600 15px/1.4 BVN,system-ui,sans-serif;color:#5d2a12}.cuon p{margin:12px 4px 0}
+.lan{display:flex;gap:10px;margin-top:20px}.lan button{width:54px;height:54px;border:0;border-radius:3px;cursor:pointer;background:var(--go);color:var(--kem);box-shadow:inset 0 0 0 1.5px rgba(236,196,124,.45)}.lan button:hover{background:#4a2b17}
+</style>
+<section class="bang" id="tam-chuyen-ma"><div class="trong"><h2>Tám chương, tám chuyện ma của ông bà</h2>
+<p>Mỗi chương là một vùng đất và một con ma trong chuyện kể dân gian. Con nào cũng có lý do để ở lại.</p></div>
+<div class="cuon" id="cuon" tabindex="0" role="region" aria-label="Tám chuyện ma, vuốt ngang để xem"><article><img src="hinh/quy-nhap-trang.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ xác chết ngồi dậy trong áo quan giữa hai hàng nến, mặt phủ tờ giấy"><h3>Quỷ nhập tràng</h3><small>Chương một, Đêm canh linh cữu</small><p>Từ nửa đêm phải canh cho kỹ, vì cái xác sẽ ngồi dậy. Nó không cắn ai. Nó đi thẳng xuống bếp, mở từng cái vung.</p></article><article><img src="hinh/ma-troi.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ năm đốm lửa xanh đi thành hàng giữa bãi mộ, một người đang chạy"><h3>Ma trơi</h3><small>Chương hai, Cánh đồng không tên</small><p>Đêm nào sương xuống, lại có lửa xanh đi thành hàng trên bờ ruộng. Ai chạy thì lửa đuổi.</p></article><article><img src="hinh/ma-cay-gao.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ phiên chợ đêm có hoa gạo đỏ rơi, một cô gái tóc dài đứng giữa chợ"><h3>Ma cây gạo</h3><small>Chương ba, Hoa gạo tháng Ba</small><p>Ai đi thuyền ngang qua cây gạo cũng nghe tiếng hát. Nó hát mãi một bài, và luôn dừng ở cùng một chỗ.</p></article><article><img src="hinh/than-giu-cua.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ cô gái áo đỏ ngồi giữ hai đống vàng trước cửa đá"><h3>Thần giữ của</h3><small>Chương bốn, Người giữ của</small><p>Trong hang có vàng. Ai cũng biết, mà không ai giàu lên vì nó. Nhặt lên một đồng thì cửa đá khép lại một gang.</p></article><article><img src="hinh/ma-tranh.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ con hổ chột mắt đứng sau sáu hồn ma trong rừng"><h3>Ma trành</h3><small>Chương năm, Tiếng gọi trên nương</small><p>Chúng học giọng người quen của bạn. Chúng đứng ngoài tầm đèn, và gọi đúng tên bạn.</p></article><article><img src="hinh/ma-lai.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ ba đứa trẻ trước vách kho có những khuôn mặt vẽ bằng than"><h3>Ma lai</h3><small>Chương sáu, Tin đồn đầu bản</small><p>Bọn trẻ vẽ lên vách kho một cái đầu không có mình. Người lớn thấy, về kể lại. Hôm sau bọn trẻ nghe kể, lại vẽ thêm.</p></article><article><img src="hinh/ma-da.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ những bàn tay trắng vươn lên từ đáy sông"><h3>Ma da</h3><small>Chương bảy, Bến nước</small><p>Người ta kể, ma da phải kéo được một người khác xuống thế chỗ thì mới đi được. Nên trẻ con ở đây không đứa nào dám tắm sông lúc chạng vạng.</p></article><article><img src="hinh/than-trung-49.webp" width="1040" height="624" loading="lazy" alt="Tranh vẽ Thần Trùng mang lốt chim đen đứng sau bàn, các hồn ma đứng hai bên"><h3>Thần Trùng</h3><small>Chương tám, Đêm thứ bốn mươi chín</small><p>Tên gì, ở đâu, sinh giờ nào, còn ai thân thích. Hỏi suốt bốn mươi chín đêm. Khai ra ai, nó bắt người ấy.</p></article></div>
+<div class="trong"><div class="lan"><button type="button" id="lui" aria-label="Xem chuyện trước"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="toi" aria-label="Xem chuyện sau"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</section>
+
+<style>
+#cach-choi h2{max-width:14em}.anh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:36px 0 44px}.anh img{width:100%;aspect-ratio:16/9;object-fit:cover}.anh img:first-child{grid-column:span 4;aspect-ratio:2/1}
+.y{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,72px)}.y p{margin-top:8px}
+@media (max-width:700px){.anh{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-18px;gap:4px}.anh img:first-child{grid-column:span 2;aspect-ratio:3/2}.y{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section class="bang lua" id="cach-choi"><div class="trong"><h2>Nhìn bằng mắt của người cầm đèn pin</h2>
+<div class="anh"><img src="hinh/choi-1.webp" width="1600" height="800" loading="lazy" alt="Cầm đèn pin đi giữa bãi mộ ban đêm, ma trơi cháy xanh trên cỏ"><img src="hinh/choi-2.webp" width="960" height="540" loading="lazy" alt="Hai người bạn đứng ở cửa nhà bà Tơ, ngoài sân treo đèn lồng"><img src="hinh/choi-3.webp" width="960" height="540" loading="lazy" alt="Trong hang đá có bốn ổ khoá khắc hình, đuốc đang cháy"><img src="hinh/choi-4.webp" width="960" height="540" loading="lazy" alt="Bến sông ban đêm, con mèo đen ngồi trên cọc gỗ"><img src="hinh/choi-5.webp" width="960" height="540" loading="lazy" alt="Rừng già ban đêm, xa xa là bản làng có đống lửa"></div>
+<div class="y">
+<div><h3>Tìm và nghe</h3><p>Bạn đi trong bóng tối với một cây đèn pin. Tiếng gõ, tiếng chân đều có hướng. Đồ vật, lời kể và câu hát đều có thể là manh mối, có chi tiết ở chương đầu mà tới chương sau mới hiểu.</p></div>
+<div><h3>Bốn người, bốn tài</h3><p>Linh đọc chữ. Khang nghe. Mai xem người. Tú leo trèo. Chơi một mình thì bạn đổi qua lại giữa bốn người, chơi chung thì mỗi người giữ một nhân vật.</p></div>
+<div><h3>Trấn hay siêu thoát</h3><p>Trấn thì nhanh, nhưng mất thứ con ma đang giữ. Muốn nó siêu thoát thì phải hiểu nó. Cách bạn chọn ở mỗi chương sẽ dẫn tới một trong bốn cái kết.</p></div>
+<div><h3>Rủ bạn vào chung phòng</h3><p>Một người tạo phòng, gửi mã cho bạn bè là cả nhóm vào chung một đêm, nhiều nhất bốn người.</p></div>
+</div></div></section>
+
+<style>
+#hoi-dap dl{margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,72px)}#hoi-dap dt{font:600 19px/1.4 BVN,system-ui,sans-serif;color:var(--vang)}#hoi-dap dd{margin:8px 0 0;color:#e2d1ad}
+@media (max-width:700px){#hoi-dap dl{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section class="bang" id="hoi-dap"><div class="trong"><h2>Hỏi và đáp</h2>
+<dl><div><dt>Game có mất tiền không?</dt><dd>Không. Cả tám chương đều chơi miễn phí, không cần tải về, không cần lập tài khoản.</dd></div><div><dt>Chơi trên máy nào?</dt><dd>Bấm Chơi ngay là chơi được ngay trong trình duyệt của điện thoại hay máy tính. Đây là game 3D nên máy đời cũ có thể chạy chậm. Lần đầu mở nên dùng wifi, vì game phải tải nhiều hình và tiếng.</dd></div><div><dt>Có đáng sợ không?</dt><dd>Có cảnh giật mình, hình ma và tiếng động lớn bất ngờ. Bạn có thể tắt cảnh giật mình trong mục Tuỳ chọn. Game không dành cho trẻ nhỏ.</dd></div><div><dt>Chuyện ma trong game có thật không?</dt><dd>Tám con ma đều có trong chuyện kể dân gian Việt Nam. Nhân vật, làng xã và những gì xảy ra trong game là hư cấu.</dd></div><div><dt>Đang chơi mà phải thoát ra thì sao?</dt><dd>Game tự lưu trên máy của bạn. Lần sau mở lại bằng đúng trình duyệt đó rồi bấm Chơi tiếp.</dd></div><div><dt>Có cần đeo tai nghe không?</dt><dd>Nên đeo. Tiếng gõ, tiếng chân trong game có hướng, nghe ra được ở bên nào.</dd></div></dl></div></section>
+</main>
+
+<style>
+.cuoi{background:var(--son);color:#ffeec8;text-align:center}.cuoi h2{max-width:13em;margin:0 auto 30px}.cuoi .nut{background:#1d1008;box-shadow:inset 0 0 0 1.5px rgba(244,200,122,.8),inset 0 0 0 4px #1d1008,inset 0 0 0 5px rgba(244,200,122,.36)}.cuoi .nut:hover{background:#3a2010}
+footer{padding:34px max(5vw,18px) 44px;color:var(--nhat);font:400 15px/1.7 BVN,system-ui,sans-serif;text-align:center}
+</style>
+<section class="bang cuoi"><h2>Giữ cho đèn cháy tới gà gáy</h2><a class="nut" href="choi/">Chơi 49 Đêm</a></section>
+<footer>© 2026 49 Đêm. Cốt truyện và nhân vật là hư cấu. Giọng đọc trong game và trailer là giọng máy. <a href="ghi-cong.txt">Nguồn tư liệu</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),v=$('nen'),doc=matchMedia('(max-aspect-ratio:1/1)'),it=matchMedia('(prefers-reduced-motion:reduce)');
+const chon=()=>{if(it.matches){v.removeAttribute('src');return}const s=(doc.matches?'phim/nen-doc.mp4':'phim/nen-ngang.mp4')+'#t=1';if(v.getAttribute('src')!==s){v.src=s;v.play().catch(()=>{})}};
+chon();doc.addEventListener('change',chon);it.addEventListener('change',chon);
+/* đèn trong tranh tắt thì chữ sáng lên */
+const nhip=()=>{document.body.classList.toggle('toi',v.currentTime>10.98||v.currentTime<.16&&!v.paused);requestAnimationFrame(nhip)};requestAnimationFrame(nhip);
+new IntersectionObserver(e=>{if(it.matches||!v.src)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v);
+const c=$('cuon'),di=d=>c.scrollBy({left:d*c.querySelector('article').offsetWidth,behavior:it.matches?'auto':'smooth'});
+$('lui').onclick=()=>di(-1);$('toi').onclick=()=>di(1);c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();di(e.key==='ArrowRight'?1:-1)}});
+}
+</script>
+</body>
+</html>
