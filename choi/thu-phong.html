@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Thử phòng chung</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:18px/1.6 system-ui;margin:24px;background:#170d07;color:#f1e2c2}pre{white-space:pre-wrap}</style></head><body><h1>Thử phòng chung</h1><pre id="o">đang nối…</pre><script>
-(()=>{const W=window.WebSocket;window.TT=[];window.WebSocket=class extends W{constructor(u,p){super(u,p);const r={u,mo:0,t:Date.now()};TT.push(r);this.addEventListener('open',()=>{r.mo=1;r.ms=Date.now()-r.t});this.addEventListener('close',e=>{r.dong=e.code});this.addEventListener('message',()=>{r.nhan=(r.nhan||0)+1})}}})();
+(()=>{const W=window.WebSocket;window.TT=[];const Q=new URLSearchParams(location.search);if(Q.get('b'))window.D49_BROKERS=Q.get('b').split(',');window.WebSocket=class extends W{constructor(u,p){super(u,p);const r={u,mo:0,t:Date.now()};TT.push(r);this.addEventListener('open',()=>{r.mo=1;r.ms=Date.now()-r.t});this.addEventListener('close',e=>{r.dong=e.code});this.addEventListener('message',()=>{r.nhan=(r.nhan||0)+1})}}})();
 /* ===================================================================
    PHÒNG CHƠI CHUNG
    Mỗi phòng là một mã 5 chữ. Mọi máy cùng nối tới trạm chuyển tin công
@@ -59,6 +59,7 @@ if(typeof window!=='undefined')window.addEventListener('pagehide',()=>NET.leave(
 const ma=(location.hash.slice(1)||'').toUpperCase()||NET.make(),vai=location.hash?'khách':'chủ phòng',N=[];let tre=[];
 NET.on('join',p=>N.push('có người vào: '+p.id));NET.on('left',p=>N.push('có người ra: '+p.id));NET.on('set',(k,v,f)=>N.push('nhận '+k+' = '+JSON.stringify(v)+(f===NET.me?' (của mình)':' (từ máy kia)')));
 NET.on('ev',(n,d)=>{if(n==='hoi')NET.ev('dap',d);if(n==='dap'&&d.m===NET.me)tre.push(Date.now()-d.t)});
+for(const u of (new URLSearchParams(location.search).get('e')||'').split(',').filter(Boolean))try{const w=new WebSocket(u,'mqtt'),w2=new WebSocket(u);w2.onopen=()=>w2.send('chao')}catch(e){N.push('lỗi '+e)}
 NET.join(ma);NET.pres({ten:vai});if(!location.hash)NET.put('thu.chu','xin chào từ chủ phòng');else setTimeout(()=>NET.put('thu.khach','khách đã vào'),4000);
 setInterval(()=>NET.ev('hoi',{m:NET.me,t:Date.now()}),1000);
 setInterval(()=>{o.textContent='Mã phòng: '+ma+' ('+vai+', '+NET.me+')\nĐường nối: '+(NET.up?'được':'chưa')+'\n'+TT.map(r=>'  '+r.u+(r.mo?' mở sau '+r.ms+' ms, nhận '+(r.nhan||0)+' tin':' chưa mở')+(r.dong?' ĐÓNG '+r.dong:'')).join('\n')+'\nTrong phòng còn có: '+[...NET.peers.values()].map(p=>(p.p.ten||'?')+' '+p.id).join(', ')+'\nĐi về: '+(tre.length?tre.slice(-6).join(', ')+' ms':'chưa có')+'\n\n'+N.slice(-14).join('\n')},500);
