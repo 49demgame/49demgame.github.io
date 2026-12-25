@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Thử phòng chung</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:18px/1.6 system-ui;margin:24px;background:#170d07;color:#f1e2c2}pre{white-space:pre-wrap}</style></head><body><h1>Thử phòng chung</h1><pre id="o">đang nối…</pre><script>
+(()=>{const W=window.WebSocket;window.TT=[];window.WebSocket=class extends W{constructor(u,p){super(u,p);const r={u,mo:0,t:Date.now()};TT.push(r);this.addEventListener('open',()=>{r.mo=1;r.ms=Date.now()-r.t});this.addEventListener('close',e=>{r.dong=e.code});this.addEventListener('message',()=>{r.nhan=(r.nhan||0)+1})}}})();
+/* ===================================================================
+   PHÒNG CHƠI CHUNG
+   Mỗi phòng là một mã 5 chữ. Mọi máy cùng nối tới trạm chuyển tin công
+   cộng (MQTT qua WebSocket), gửi và nghe trong đúng kênh của mã đó.
+   Trạng thái game là một bảng khóa -> [giá trị, đồng hồ, máy gửi]; bản có
+   đồng hồ lớn hơn thắng, nên máy nào vào sau cũng nhận đủ.
+   =================================================================== */
+const NET=(()=>{
+const BROKERS=(typeof window!=='undefined'&&window.D49_BROKERS)||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const AB='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const rid=n=>{const a=new Uint32Array(n);crypto.getRandomValues(a);return[...a].map(x=>AB[x%AB.length]).join('')};
+const me=rid(8),enc=new TextEncoder(),dec=new TextDecoder();
+let code=null,links=[],seen=new Set(),order=[],clock=0,H={},peers=new Map(),mine={},timers=[],state=new Map(),solo=true,seq=0,since=0;
+const on=(k,f)=>{(H[k]=H[k]||[]).push(f)},fire=(k,...a)=>(H[k]||[]).forEach(f=>f(...a));
+/* ---------- gói tin MQTT 3.1.1, chỉ phần cần dùng ---------- */
+const str=s=>{const b=enc.encode(s);return[b.length>>8,b.length&255,...b]};
+const pack=(h,body)=>{let n=body.length,l=[];do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);const u=new Uint8Array(1+l.length+body.length);u[0]=h;u.set(l,1);u.set(body,1+l.length);return u};
+function link(url){const L={url,ok:false,ws:null,buf:new Uint8Array(0),dead:false,tries:0};
+const open=()=>{if(L.dead)return;let ws;try{ws=new WebSocket(url,'mqtt')}catch(e){L.fail=true;fire('link');return}L.ws=ws;ws.binaryType='arraybuffer';L.buf=new Uint8Array(0);
+const to=setTimeout(()=>{if(!L.ok)ws.close()},9000);
+ws.onopen=()=>ws.send(pack(0x10,[...str('MQTT'),4,2,0,40,...str('d49-'+me+'-'+(seq++))]));
+ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(L.buf.length+a.length);b.set(L.buf);b.set(a,L.buf.length);L.buf=b;for(;;){const B=L.buf;if(B.length<2)return;let i=1,n=0,m=1,d;do{if(i>=B.length)return;d=B[i++];n+=(d&127)*m;m*=128}while(d&128);if(B.length<i+n)return;const h=B[0],p=B.subarray(i,i+n);L.buf=B.slice(i+n);
+if(h>>4===2){if(p[1]===0){L.ok=true;L.fail=false;L.tries=0;clearTimeout(to);ws.send(pack(0x82,[0,1,...str('d49/v1/'+code+'/+'),0]));fire('link')}}
+else if(h>>4===9)hello(L);
+else if(h>>4===3){const t=(p[0]<<8)+p[1];try{recv(JSON.parse(dec.decode(p.subarray(2+t))))}catch(e){}}}};
+ws.onclose=()=>{clearTimeout(to);const was=L.ok;L.ok=false;if(!was)L.fail=true;fire('link');if(!L.dead)L.rt=setTimeout(open,Math.min(15000,1200*Math.pow(1.7,L.tries++)))};ws.onerror=()=>{}};
+L.close=()=>{L.dead=true;clearTimeout(L.rt);try{L.ws&&L.ws.close()}catch(e){}};L.ping=()=>{if(L.ok)L.ws.send(new Uint8Array([0xC0,0]))};
+L.pub=u=>{if(L.ok&&L.ws.readyState===1)L.ws.send(u)};open();return L}
+function send(o){if(solo)return;o.f=me;o.i=++seq;const u=pack(0x30,[...str('d49/v1/'+code+'/'+me),...enc.encode(JSON.stringify(o))]);links.forEach(l=>l.pub(u))}
+function hello(L){send({t:'hi',p:mine,h:hash()})}
+/* ---------- trạng thái chung ---------- */
+const newer=(a,b)=>!b||a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2]);
+function hash(){let h=0;for(const[k,v]of state){let x=0;const s=k+v[1]+v[2];for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;h=(h+x)|0}return h}
+function put(k,v){const e=[v,++clock,me];state.set(k,e);send({t:'s',k,e});fire('set',k,v,me)}
+function merge(k,e){if(!Array.isArray(e)||e.length!==3||typeof k!=='string'||k.length>60)return;if(e[1]>clock&&e[1]<1e9)clock=e[1];if(newer(e,state.get(k))){state.set(k,e);fire('set',k,e[0],e[2])}}
+const dump=()=>{const a=[...state];for(let i=0;i<a.length;i+=60)send({t:'all',s:a.slice(i,i+60)})};
+let dt=0;const later=()=>{clearTimeout(dt);dt=setTimeout(dump,80+Math.random()*420)};
+function recv(o){if(!o||o.f===me||typeof o.f!=='string')return;const id=o.f+o.i;if(seen.has(id))return;seen.add(id);order.push(id);if(order.length>900)seen.delete(order.shift());
+let P=peers.get(o.f);const fresh=!P;if(o.t==='bye'){if(P){peers.delete(o.f);fire('left',P)}return}
+if(fresh){P={id:o.f,p:{},t:0};peers.set(o.f,P)}P.t=Date.now();
+if(o.p&&typeof o.p==='object')P.p={...P.p,...o.p};if(fresh)fire('join',P);if(o.p)fire('peer',P);
+if(o.t==='hi'){send({t:'p',p:mine,h:hash()});if(state.size&&o.h!==hash())later()}
+else if(o.t==='s')merge(o.k,o.e);
+else if(o.t==='all'){clearTimeout(dt);(o.s||[]).forEach(([k,e])=>merge(k,e))}
+else if(o.t==='ev')fire('ev',o.n,o.d,P);
+if(o.h!==undefined&&o.t==='p'&&o.h!==hash()){P.bad=(P.bad||0)+1;if(P.bad>1){P.bad=0;later()}}else if(o.h!==undefined)P.bad=0}
+function me_(p){Object.assign(mine,p);send({t:'p',p})}
+function start(){timers.forEach(clearInterval);timers=[setInterval(()=>send({t:'p',p:mine,h:hash()}),2500),setInterval(()=>links.forEach(l=>l.ping()),25000),setInterval(()=>{const n=Date.now();for(const[k,P]of peers)if(n-P.t>11000){peers.delete(k);fire('left',P)}},1500)]}
+return{me,on,put,get:k=>{const e=state.get(k);return e&&e[0]},all:()=>state,peers,ev:(n,d)=>send({t:'ev',n,d}),pres:me_,mine,
+get code(){return code},get solo(){return solo},get up(){return links.some(l=>l.ok)},get failed(){return links.length>0&&links.every(l=>l.fail&&!l.ok)},
+make:()=>rid(5),clean:s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,5),
+join(c){NET.leave();code=c;solo=false;since=Date.now();links=BROKERS.map(link);start()},
+leave(){if(!solo)send({t:'bye'});timers.forEach(clearInterval);timers=[];links.forEach(l=>l.close());links=[];peers.clear();solo=true;code=null},
+load(o){state=new Map(Object.entries(o||{}));for(const e of state.values())clock=Math.max(clock,e[1])},save:()=>Object.fromEntries(state),reset(){state=new Map()}}})();
+if(typeof window!=='undefined')window.addEventListener('pagehide',()=>NET.leave());
+
+const ma=(location.hash.slice(1)||'').toUpperCase()||NET.make(),vai=location.hash?'khách':'chủ phòng',N=[];let tre=[];
+NET.on('join',p=>N.push('có người vào: '+p.id));NET.on('left',p=>N.push('có người ra: '+p.id));NET.on('set',(k,v,f)=>N.push('nhận '+k+' = '+JSON.stringify(v)+(f===NET.me?' (của mình)':' (từ máy kia)')));
+NET.on('ev',(n,d)=>{if(n==='hoi')NET.ev('dap',d);if(n==='dap'&&d.m===NET.me)tre.push(Date.now()-d.t)});
+NET.join(ma);NET.pres({ten:vai});if(!location.hash)NET.put('thu.chu','xin chào từ chủ phòng');else setTimeout(()=>NET.put('thu.khach','khách đã vào'),4000);
+setInterval(()=>NET.ev('hoi',{m:NET.me,t:Date.now()}),1000);
+setInterval(()=>{o.textContent='Mã phòng: '+ma+' ('+vai+', '+NET.me+')\nĐường nối: '+(NET.up?'được':'chưa')+'\n'+TT.map(r=>'  '+r.u+(r.mo?' mở sau '+r.ms+' ms, nhận '+(r.nhan||0)+' tin':' chưa mở')+(r.dong?' ĐÓNG '+r.dong:'')).join('\n')+'\nTrong phòng còn có: '+[...NET.peers.values()].map(p=>(p.p.ten||'?')+' '+p.id).join(', ')+'\nĐi về: '+(tre.length?tre.slice(-6).join(', ')+' ms':'chưa có')+'\n\n'+N.slice(-14).join('\n')},500);
+</script></body></html>
