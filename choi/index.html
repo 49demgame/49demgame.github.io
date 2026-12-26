@@ -7318,7 +7318,8 @@ ANHDAU.forEach(img);setTimeout(()=>taiGoi('so').catch(()=>{}),6000);(async()=>{a
    Mặc định tắt. Chưa ai bật mic thì không máy nào nối với máy nào.
    Trong mỗi cặp, máy có mã nhỏ hơn luôn là bên gọi, nên không bao giờ gọi chéo. */
 const MIC=(()=>{
-const DUOC=!!(window.RTCPeerConnection&&window.crypto&&crypto.subtle&&window.isSecureContext),ICE=window.D49_ICE||[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
+/* trang Claude chặn nối phòng nên ở đó không hiện nút mic */
+const DUOC=!LOC&&!!(window.RTCPeerConnection&&window.crypto&&crypto.subtle&&window.isSecureContext),ICE=window.D49_ICE||[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
 const N=new Map(),HEN=new Map(),LAN=new Map(),CHAN=new Map(),SOM=new Map(),KH=new Map(),CAM=new Set(),HANG=new Map();/* nối; hẹn gọi lại; số lần hỏng; bị mạng chặn; địa chỉ tới sớm; khoá; bạn mình đã tắt tiếng; hàng đợi thư */
 let goi1=0,bat=0,xin=0,luong=null,dt=null,tn=null,hNha=0,muc=0,cap=null,nut=null,ti=0,moi_=1;
 const gio=()=>performance.now(),ct=()=>SND.ctx,b6=u=>btoa(String.fromCharCode(...new Uint8Array(u))),u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
