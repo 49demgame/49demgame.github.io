@@ -7580,4 +7580,42 @@ X.globalCompositeOperation='lighter';if(den>.1){g=X.createRadialGradient(lx,ly,2
 if(mat>0)for(let i=0;i<MATD.length;i++){const[x,y]=MATD[i],d=2.9+2.1*ha(i+22);if(t<3.5+.6*ha(i+32)||Math.hypot(x-lx,y-ly)<90)continue;X.fillStyle=`rgba(238,244,214,${mat})`;for(const q of[-d,d]){X.beginPath();X.arc(x+q*1.5,y,d*.62,0,7);X.fill()}}}
 return{song,sanSong,boSong,nap,bat,tat,khung,get mo(){return mo},get san(){return san},get u(){return u},set u(v){u=v},get cd(){return cd},set hen(v){hen=v},MOC}})();
 
-taiGoi('chung').then(boot,boot);</script></body></html>
+taiGoi('chung').then(boot,boot);</script>
+<script>
+/* =============== ĐẾM LƯỢT ===============
+   Gửi vào tài khoản GoatCounter của chủ game (49demgame.goatcounter.com).
+   Chỉ gửi tên trang hoặc tên mốc, bề rộng màn hình và trang vừa bấm link sang.
+   Không gửi mã phòng, tên người chơi hay lời nhắn. Không dùng cookie.
+   Chủ game mở 49demgame.github.io/#khong-dem một lần thì máy đó thôi được tính (#co-dem để tính lại). */
+const DEMLUOT=(()=>{
+const U='https://49demgame.goatcounter.com/count',K='d49dem',nho={};
+const doc=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ghi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const bo=()=>location.hostname!=='49demgame.github.io'||window.top!==window||!!navigator.webdriver||doc('skipgc')==='t';
+const dau=()=>{try{return Object.assign({},JSON.parse(doc(K)||'{}'),nho)}catch(e){return nho}};
+function gui(p,t,su){if(bo())return;const q=new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,7)});
+/* mốc trong game đã tự lọc mỗi máy một lần nên đếm thẳng (ns), nếu không thì mấy bạn chung một wifi bị gộp làm một */
+if(su){q.set('e','true');q.set('ns','true')}
+else try{const r=new URL(document.referrer);if(r.origin!==location.origin)q.set('r',r.origin+r.pathname)}catch(e){}
+const u=U+'?'+q;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(e){}new Image().src=u}
+/* mốc: cách lần trước ít nhất ngần ấy giờ mới tính tiếp, không ghi giờ thì mỗi máy chỉ một lần */
+function moc(p,t,gio){if(bo())return;const D=dau(),n=Date.now();if(D[p]&&(!gio||n-D[p]<gio*36e5))return;D[p]=nho[p]=n;ghi(K,JSON.stringify(D));gui(p,t,1)}
+function trang(p,t){const f=()=>gui(p,t);document.prerendering?document.addEventListener('prerenderingchange',f,{once:true}):f()}
+/* hỏi thử máy đếm; b=153 là "máy tự động" nên không bị cộng vào số lượt */
+const thu=()=>fetch(U+'?p=thu&b=153&rnd='+Math.random().toString(36).slice(2,7)).then(r=>r.ok,()=>false);
+return{trang,moc,thu,boMay:v=>ghi('skipgc',v?'t':null)}})();
+/* các mốc trong game: cứ năm giây nhìn một lần xem người chơi đang ở đâu */
+DEMLUOT.trang('/choi/','Mở trang game');
+{let lau=0;setInterval(()=>{try{
+let het=0;try{het=JSON.parse(localStorage.getItem('d49ket')||'[]').length}catch(e){}
+if(G.started||vaoing3||dangSang||het)DEMLUOT.moc('nguoi-choi','Số máy đã chơi, mỗi máy tính một lần');
+if(het)DEMLUOT.moc('choi-het','Chơi hết tám chương');
+if(G.started||vaoing3||dangSang)DEMLUOT.moc('luot-choi','Lượt chơi, cách nhau ít nhất bốn giờ',4);
+if(!G.started)return;
+if(CHN>=1&&CHN<=8)DEMLUOT.moc('chuong-'+CHN,'Vào tới chương '+CHN);
+if(NET.solo||!NET.peers.size){lau=0;return}
+DEMLUOT.moc('choi-chung','Chơi chung phòng với bạn');
+/* mic: có mạng chặn hai máy nối thẳng, đếm để biết có nhiều người gặp không */
+if([...MIC.N.values()].some(q=>q.tt==='xong')){lau=0;DEMLUOT.moc('mic-duoc','Mic nối được')}
+else if(MIC.duoc&&(MIC.bat||[...NET.peers.values()].some(P=>P.p&&P.p.mic))){lau+=5;if(lau>=45)DEMLUOT.moc('mic-khong','Mic bị mạng chặn')}else lau=0;
+}catch(e){}},5000)}
+</script></body></html>
